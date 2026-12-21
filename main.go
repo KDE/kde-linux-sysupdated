@@ -86,7 +86,7 @@ func getStorageURL(osReleasePath string) (*url.URL, error) {
 		return nil, fmt.Errorf("KDE_LINUX_SYSUPDATE_ENDPOINT not found in os-release")
 	}
 
-	url, err := url.Parse(fmt.Sprintf("https://kde-linux-images.s3.kde.org/%s/%s", variant_id, endpoint))
+	url, err := url.Parse(fmt.Sprintf("https://download.linux.kde.org/%s/%s", variant_id, endpoint))
 	if err != nil {
 		return nil, fmt.Errorf("failed to parse URL: %w", err)
 	}
@@ -209,7 +209,7 @@ func file(c *gin.Context) {
 		return
 	}
 
-	url, err := url.Parse("https://kde-linux-images.s3.kde.org/" + path)
+	url, err := url.Parse("https://download.linux.kde.org/" + path)
 	if err != nil {
 		panic(err)
 	}
