@@ -23,5 +23,5 @@ func TestGetStorageUrl(t *testing.T) {
 func TestGetStoreUrl(t *testing.T) {
 	url, err := getStoreURL("fixtures/os-release")
 	assert.Nil(t, err, "getStoreUrl should not return an error")
-	assert.Equal(t, "https://download.linux.kde.org/testing-buildstream/sysupdate/v2/store", url.String(), "url does not match")
+	assert.Equal(t, "https://download.linux.kde.org/testing-buildstream/store", url.String(), "url does not match")
 }

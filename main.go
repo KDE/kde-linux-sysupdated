@@ -95,11 +95,19 @@ func getStorageURL(osReleasePath string) (*url.URL, error) {
 }
 
 func getStoreURL(osReleasePath string) (*url.URL, error) {
-	storageUrl, err := getStorageURL(osReleasePath)
+	os, err := osrelease.ReadFile(osReleasePath)
 	if err != nil {
-		return nil, fmt.Errorf("failed to get storage URL: %w", err)
+		return nil, fmt.Errorf("failed to read os-release: %w", err)
 	}
-	return storageUrl.JoinPath("store"), nil
+	variant_id := os["VARIANT_ID"]
+	if variant_id == "" {
+		return nil, fmt.Errorf("VARIANT_ID not found in os-release")
+	}
+	url, err := url.Parse(fmt.Sprintf("https://download.linux.kde.org/%s/store", variant_id))
+	if err != nil {
+		return nil, fmt.Errorf("failed to parse URL: %w", err)
+	}
+	return url, nil
 }
 
 type URLType int
